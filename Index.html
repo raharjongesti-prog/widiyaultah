@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun ke-25, Widiya</title>
+    
+    <!-- Menggunakan Google Fonts untuk tipografi yang elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+        ========================================= */
+        :root {
+            --bg-dark: #050814;
+            --bg-light: #0f172a;
+            --text-dark: #e2e8f0;
+            --text-light: #f8f9fa;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --accent: #8b7355;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: radial-gradient(ellipse at top, #111827 0%, #030712 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(45deg, rgba(16, 44, 88, 0.4) 0%, rgba(31, 88, 128, 0.2) 50%, rgba(93, 38, 137, 0.3) 100%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Scrollbar kustom */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        /* =========================================
+           LOADING ANIMATION
+        ========================================= */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+            color: var(--gold);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--gold);
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 15px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* =========================================
+           SCROLL INDICATOR
+        ========================================= */
+        #scroll-indicator {
+            position: fixed;
+            top: 0; left: 0;
+            height: 4px;
+            background: var(--gold);
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        /* =========================================
+           OPENING SCREEN (NIGHT SKY)
+        ========================================= */
+        #opening-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(to bottom, #050814 0%, #0a0e17 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: var(--text-light);
+            text-align: center;
+            transition: opacity 1.5s ease, visibility 1.5s ease;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 4s infinite alternate;
+            opacity: 0.5;
+        }
+
+        .moon {
+            position: absolute;
+            top: 15%; right: 15%;
+            width: 80px; height: 80px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: 15px 15px 0 0 var(--gold-light);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes twinkle { 0% { opacity: 0.3; } 100% { opacity: 0.8; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .opening-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .opening-date {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .opening-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .btn-start {
+            padding: 15px 40px;
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-start:hover {
+            background-color: var(--gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* =========================================
+           MAIN CONTENT & SECTIONS
+        ========================================= */
+        #main-content {
+            display: none; /* Disembunyikan sampai tombol diklik */
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        #hero {
+            padding-top: 120px;
+        }
+
+        .hero-img-container {
+            width: 280px;
+            height: 350px;
+            margin: 0 auto 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .hero-img-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            transform: scale(0.95);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-img-container:hover::after {
+            transform: scale(1);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .hero-img-container:hover .hero-img {
+            transform: scale(1.05);
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .hero-name {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero-subtext {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           ABOUT WIDIYA SECTION
+        ========================================= */
+        #about {
+            /* transparent untuk menonjolkan background dark mode */
+        }
+
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            border-radius: 15px;
+            width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold);
+        }
+
+        .card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           VOICE NOTE SECTION
+        ========================================= */
+        #voice-note {
+            /* transparent */
+        }
+
+        .vn-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-style: italic;
+        }
+
+        /* Custom Audio Player */
+        .audio-player {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .play-btn {
+            width: 50px; height: 50px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            color: white;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent);
+        }
+
+        .play-icon {
+            width: 0; height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid white;
+            margin-left: 4px;
+            transition: all 0.3s;
+        }
+
+        .play-btn.playing .play-icon {
+            border: none;
+            width: 12px; height: 14px;
+            background-color: white;
+            border-left: 4px solid white;
+            border-right: 4px solid white;
+            background-clip: content-box;
+            padding: 0 2px;
+            margin-left: 0;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .progress-bar {
+            width: 100%; height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .time-display {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* =========================================
+           CLOSING MESSAGE SECTION
+        ========================================= */
+        #closing {
+            /* transparent */
+        }
+
+        .message-box {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--gold);
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .message-box p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        /* =========================================
+           ENDING SECTION & FOOTER
+        ========================================= */
+        #ending {
+            background: transparent;
+            color: var(--text-light);
+            min-height: 80vh;
+        }
+
+        #ending .section-title {
+            color: var(--gold-light);
+            font-size: 2.5rem;
+        }
+
+        #ending .vn-text {
+            color: #ccc;
+        }
+
+        footer {
+            background: #02040a;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* =========================================
+           FLOATING CONTROLS (Mute & Back to Top)
+        ========================================= */
+        .controls {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+            opacity: 0; /* Hidden initially */
+            visibility: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        .controls.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .control-btn {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           ANIMATION CLASSES (Triggered by Scroll)
+        ========================================= */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           CONFETTI CANVAS
+        ========================================= */
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 1500;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 768px) {
+            .hero-name { font-size: 3rem; }
+            .hero-title { font-size: 2rem; }
+            .section-title { font-size: 2.2rem; }
+            section { padding: 80px 20px; }
+            .message-box { padding: 30px 20px; }
+            .controls { bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- AUDIO ELEMENTS -->
+    <!-- GANTI SRC INI DENGAN FILE MUSIK INSTRUMENTAL ANDA -->
+    <audio id="bg-music" loop>
+        <source src="Opus.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- GANTI SRC INI DENGAN FILE VOICE NOTE ANDA -->
+    <audio id="voice-note-audio">
+        <source src="Audio_Widiya.mp4" type="audio/mp4">
+    </audio>
+
+    <!-- LOADING ANIMATION -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <span>Memuat...</span>
+    </div>
+
+    <!-- SCROLL INDICATOR -->
+    <div id="scroll-indicator"></div>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- OPENING SCREEN -->
+    <div id="opening-screen">
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="opening-content">
+            <div class="opening-date">5 JUNI 2026</div>
+            <p class="opening-text">Hari ini seseorang yang spesial genap berusia 25 tahun.</p>
+            <button id="start-btn" class="btn-start">Mulai Perjalanan</button>
+        </div>
+    </div>
+
+    <!-- FLOATING CONTROLS -->
+    <div class="controls" id="floating-controls">
+        <button class="control-btn" id="mute-btn" title="Mute/Unmute Music">🎵</button>
+        <button class="control-btn" id="top-btn" title="Kembali ke atas">↑</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+        
+        <!-- HERO SECTION -->
+        <section id="hero">
+            <div class="container fade-in">
+                <div class="hero-img-container">
+                    <!-- GANTI SRC INI DENGAN FOTO WIDIYA YANG ANDA LAMPIRKAN -->
+                    <!-- Pastikan file gambar berada di folder yang sama atau gunakan URL gambar -->
+                    <img src="Foto_Widiya.jpeg" alt="Foto Widiya" class="hero-img">
+                </div>
+                <h1 class="hero-title">Selamat Ulang Tahun ke-25</h1>
+                <h2 class="hero-name">Widiya 🎉</h2>
+                <p class="hero-subtext">
+                    "Untuk seseorang yang pernah kutemui dalam sebuah perjalanan mendaki, dan tanpa kusadari menjadi salah satu cerita terbaik dalam setahun terakhir."
+                </p>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container fade-in">
+                <h2 class="section-title">Tentang Widiya</h2>
+                <div class="cards-container">
+                    <div class="card fade-in" style="transition-delay: 0.1s;">
+                        <h3>Apa Adanya</h3>
+                        <p>Tidak pernah berusaha menjadi orang lain. Kejujuran caramu membawa diri adalah hal yang paling dihargai.</p>
+                    </div>
+                    <div class="card fade-in" style="transition-delay: 0.2s;">
+                        <h3>Ceria</h3>
+                        <p>Selalu ada energi positif yang ringan dan membawa tawa, bahkan dalam obrolan-obrolan yang paling ringan.</p>
+                    </div>
+                    <div class="card fade-in" style="transition-delay: 0.3s;">
+                        <h3>Sederhana</h3>
+                        <p>Menemukan kebahagiaan dalam hal-hal kecil, membuat momen rumit terasa jauh lebih mudah dijalani.</p>
+                    </div>
+                    <div class="card fade-in" style="transition-delay: 0.4s;">
+                        <h3>Senyum yang Menenangkan</h3>
+                        <p>Ekspresi tulus yang selalu mampu mencairkan suasana canggung kapan pun kamu hadir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VOICE NOTE SECTION -->
+        <section id="voice-note">
+            <div class="container fade-in">
+                <h2 class="section-title">Ada Sesuatu Untukmu</h2>
+                <p class="vn-text">
+                    "Aku sebenarnya tidak terlalu pandai merangkai kata-kata, jadi aku mencoba menyampaikannya lewat suara."
+                </p>
+                
+                <!-- Custom Audio Player -->
+                <div class="audio-player">
+                    <button class="play-btn" id="vn-play-btn">
+                        <div class="play-icon"></div>
+                    </button>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="vn-progress-bar">
+                            <div class="progress-fill" id="vn-progress-fill"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="vn-current-time">0:00</span>
+                            <span id="vn-duration">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOSING MESSAGE SECTION -->
+        <section id="closing">
+            <div class="container fade-in">
+                <div class="message-box">
+                    <p>Terima kasih karena selama satu tahun terakhir telah menjadi dirimu sendiri.</p>
+                    <p>Terima kasih untuk tawa, cerita, dan semua momen sederhana yang tanpa sadar menjadi kenangan.</p>
+                    <p>Semoga usia 25 menjadi awal dari banyak hal baik yang akan datang.</p>
+                    <p>Tetaplah menjadi Widiya yang ceria, tulus, dan apa adanya.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENDING SECTION -->
+        <section id="ending">
+            <div class="stars"></div>
+            <div class="moon"></div>
+            <div class="container fade-in" style="position: relative; z-index: 2;">
+                <h2 class="section-title">Selamat menikmati usia ke-25.</h2>
+                <p class="vn-text">
+                    "Semoga perjalananmu selalu dipenuhi cerita yang indah."
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            Dibuat dengan tulus oleh teman yang belum lama kamu kenal
+        </footer>
+
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT PURE (VANILLA)
+    ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Hapus Loader setelah halaman dimuat
+            window.addEventListener('load', () => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            });
+
+            // Elemen Utama
+            const startBtn = document.getElementById('start-btn');
+            const openingScreen = document.getElementById('opening-screen');
+            const mainContent = document.getElementById('main-content');
+            const bgMusic = document.getElementById('bg-music');
+            const controls = document.getElementById('floating-controls');
+
+            // 2. Logika Tombol Mulai (Transisi)
+            startBtn.addEventListener('click', () => {
+                // Mainkan musik background (volume rendah agar hangat)
+                bgMusic.volume = 0.4;
+                bgMusic.play().catch(error => console.log("Auto-play dicegah oleh browser"));
+
+                // Sembunyikan opening screen
+                openingScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    openingScreen.style.visibility = 'hidden';
+                    openingScreen.style.display = 'none';
+                    
+                    // Tampilkan main content
+                    mainContent.style.display = 'block';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        controls.classList.add('visible');
+                    }, 100);
+
+                    // Mulai animasi confetti
+                    triggerConfetti();
+                }, 1500);
+            });
+
+            // 3. Logika Custom Audio Player (Voice Note)
+            const vnAudio = document.getElementById('voice-note-audio');
+            const vnPlayBtn = document.getElementById('vn-play-btn');
+            const vnProgressBar = document.getElementById('vn-progress-bar');
+            const vnProgressFill = document.getElementById('vn-progress-fill');
+            const vnCurrentTime = document.getElementById('vn-current-time');
+            const vnDuration = document.getElementById('vn-duration');
+
+            // Format waktu (detik ke M:SS)
+            const formatTime = (seconds) => {
+                if (isNaN(seconds)) return "0:00";
+                const min = Math.floor(seconds / 60);
+                const sec = Math.floor(seconds % 60);
+                return `${min}:${sec < 10 ? '0' + sec : sec}`;
+            };
+
+            // Set durasi saat audio diload
+            vnAudio.addEventListener('loadedmetadata', () => {
+                vnDuration.textContent = formatTime(vnAudio.duration);
+            });
+
+            // Play/Pause Voice Note
+            vnPlayBtn.addEventListener('click', () => {
+                if (vnAudio.paused) {
+                    // Pause bg music slightly if playing voice note
+                    bgMusic.volume = 0.1;
+                    vnAudio.play();
+                    vnPlayBtn.classList.add('playing');
+                } else {
+                    vnAudio.pause();
+                    bgMusic.volume = 0.4;
+                    vnPlayBtn.classList.remove('playing');
+                }
+            });
+
+            // Update Progress Bar
+            vnAudio.addEventListener('timeupdate', () => {
+                const percentage = (vnAudio.currentTime / vnAudio.duration) * 100;
+                vnProgressFill.style.width = percentage + '%';
+                vnCurrentTime.textContent = formatTime(vnAudio.currentTime);
+            });
+
+            // Klik pada progress bar untuk melompat (seek)
+            vnProgressBar.addEventListener('click', (e) => {
+                const rect = vnProgressBar.getBoundingClientRect();
+                const pos = (e.clientX - rect.left) / rect.width;
+                vnAudio.currentTime = pos * vnAudio.duration;
+            });
+
+            // Kembalikan tombol play dan volume musik saat VN selesai
+            vnAudio.addEventListener('ended', () => {
+                vnPlayBtn.classList.remove('playing');
+                vnProgressFill.style.width = '0%';
+                vnCurrentTime.textContent = "0:00";
+                bgMusic.volume = 0.4; // Kembalikan volume musik background
+            });
+
+            // 4. Floating Controls (Mute & Back to Top)
+            const muteBtn = document.getElementById('mute-btn');
+            let isMuted = false;
+
+            muteBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                bgMusic.muted = isMuted;
+                vnAudio.muted = isMuted;
+                muteBtn.textContent = isMuted ? '🔇' : '🎵';
+            });
+
+            const topBtn = document.getElementById('top-btn');
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // 5. Scroll Indicator & Intersection Observer (Animasi Scroll)
+            const scrollIndicator = document.getElementById('scroll-indicator');
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const observerOptions = {
+                threshold: 0.2, // Trigger saat 20% elemen terlihat
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const scrollObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target); // Animasi hanya berjalan sekali
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(el => scrollObserver.observe(el));
+
+            window.addEventListener('scroll', () => {
+                // Scroll indicator logic
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                scrollIndicator.style.width = scrolled + "%";
+            });
+
+            // 6. Confetti Particle System (Vanilla JS Canvas)
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            let confettiParticles = [];
+            let animationId;
+
+            // Resize canvas
+            const resizeCanvas = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class ConfettiParticle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height - canvas.height;
+                    this.size = Math.random() * 10 + 5;
+                    this.speedY = Math.random() * 3 + 2;
+                    this.speedX = Math.random() * 2 - 1;
+                    const colors = ['#D4AF37', '#F3E5AB', '#ffffff', '#8b7355'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.rotation = Math.random() * 360;
+                    this.rotationSpeed = Math.random() * 10 - 5;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX;
+                    this.rotation += this.rotationSpeed;
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                    ctx.restore();
+                }
+            }
+
+            function triggerConfetti() {
+                // Buat 150 partikel
+                for (let i = 0; i < 150; i++) {
+                    confettiParticles.push(new ConfettiParticle());
+                }
+                animateConfetti();
+                
+                // Hentikan penambahan partikel dan bersihkan setelah 6 detik
+                setTimeout(() => {
+                    cancelAnimationFrame(animationId);
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiParticles = [];
+                }, 6000);
+            }
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiParticles.forEach((particle, index) => {
+                    particle.update();
+                    particle.draw();
+                    // Hapus partikel yang jatuh melewati layar untuk optimasi memori
+                    if (particle.y > canvas.height) {
+                        confettiParticles.splice(index, 1);
+                    }
+                });
+                if(confettiParticles.length > 0) {
+                   animationId = requestAnimationFrame(animateConfetti);
+                }
+            }
+
+        });
+    </script>
+</body>
+</html>
